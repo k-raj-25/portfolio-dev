@@ -9,7 +9,7 @@
   /* ---------- Content ---------- */
   var EMAIL = 'rajput.kamal25@gmail.com';
   var FORM_URL = 'https://formsubmit.co/ajax/' + EMAIL;
-  var VIDEO_SRC = '../assets/img/man-at-desk-loop.webm';
+  var VIDEO_SRC = 'assets/img/man-at-desk-loop.webm';
 
   var ART = {
     crm: '<svg class="art" viewBox="0 0 300 200"><rect class="s" x="0" y="0" width="300" height="200" rx="14"/><rect class="m" x="16" y="16" width="70" height="8" rx="4"/><rect class="s" x="16" y="40" width="80" height="144" rx="8"/><rect class="s" x="110" y="40" width="80" height="144" rx="8"/><rect class="s" x="204" y="40" width="80" height="144" rx="8"/><rect class="f" x="24" y="52" width="64" height="26" rx="6"/><rect class="m" x="24" y="86" width="64" height="26" rx="6"/><rect class="m" x="118" y="52" width="64" height="26" rx="6"/><rect class="m" x="212" y="52" width="64" height="26" rx="6"/><rect class="m" x="212" y="86" width="64" height="26" rx="6"/></svg>',
@@ -20,7 +20,7 @@
   var CASES = [
     {
       id: 'crm', name: 'Real estate CRM', industry: 'Real estate', type: 'SaaS product',
-      tags: ['Real estate', 'SaaS', 'CRM', 'Automation'], href: '../work/real-estate-crm.html',
+      tags: ['Real estate', 'SaaS', 'CRM', 'Automation'], href: 'work/real-estate-crm.html',
       summary: 'A multi-tenant CRM for realtors, built around a live building view where every flat shows its status, with leads matched to flats automatically.',
       built: [
         'A building view that draws each tower floor by floor, with every flat coloured by status',
@@ -32,7 +32,7 @@
     },
     {
       id: 'web', name: 'Real estate website', industry: 'Real estate', type: 'Business website + admin panel',
-      tags: ['Real estate', 'Website'], href: '../work/real-estate-website.html',
+      tags: ['Real estate', 'Website'], href: 'work/real-estate-website.html',
       summary: 'A property website for a real estate company, with searchable listings, rich project pages and callback requests the team manages from its own admin panel.',
       built: [
         'Searchable listings by name, location, developer, project type or RERA ID',
@@ -44,7 +44,7 @@
     },
     {
       id: 'law', name: 'Lawyer directory', industry: 'Legal', type: 'Directory platform',
-      tags: ['Legal', 'Website'], href: '../work/lawyer-directory.html',
+      tags: ['Legal', 'Website'], href: 'work/lawyer-directory.html',
       summary: 'A law firm’s website with a directory of verified lawyers, an approval workflow for new profiles, and privacy built in so clients always go through the firm.',
       built: [
         'Search by state, city, practice area, experience, language, court and fee',
@@ -756,7 +756,7 @@
     SERVICES.forEach(function (s) { a.push({ g: 'Services', t: s.name, k: 'Service', ic: 'doc', run: function () { open('finder', 'services'); }, s: s.name + ' ' + s.desc }); });
     a.push({ g: 'Actions', t: 'Request a call', k: 'Mail', ic: 'mail', run: function () { open('mail'); }, s: 'request call book contact hire' });
     a.push({ g: 'Actions', t: 'Copy email address', k: EMAIL, ic: 'mail', run: copyEmail, s: 'copy email contact' });
-    a.push({ g: 'Actions', t: 'Open the classic site', k: 'Website', ic: 'link', run: function () { location.href = '../index.html'; }, s: 'classic website home scroll' });
+    a.push({ g: 'Actions', t: 'Open the classic site', k: 'Website', ic: 'link', run: function () { location.href = 'classic/'; }, s: 'classic website home scroll' });
     Object.keys(APPS).forEach(function (k) { if (k !== 'case' && k !== 'spotlight') a.push({ g: 'Applications', t: APPS[k].name, k: 'App', ic: 'grid', run: function () { open(k); }, s: APPS[k].name + ' ' + k }); });
     return a;
   }
@@ -878,4 +878,10 @@
     }, 700);
   }, reduce ? 0 : 1150);
   syncDock();
+
+  /* ---------- Hash routes (case pages link to #work, #services, #call) ---------- */
+  var ROUTES = { work: ['finder', 'cases'], services: ['finder', 'services'], call: ['mail'], contact: ['mail'], about: ['about'] };
+  function route() { var r = ROUTES[(location.hash || '').slice(1)]; if (r) open(r[0], r[1]); }
+  window.addEventListener('hashchange', route);
+  setTimeout(route, reduce ? 0 : 1300);
 })();
